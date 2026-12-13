@@ -8,7 +8,12 @@ document.querySelector("aside").innerHTML = ["carmim", "ceu", "afeto"]
   .filter(Boolean)
   .map((p) => vitrine(p, true))
   .join("");
-montarArte(document.querySelector(".arte"));
+const medida = new ResizeObserver(([entrada]) => {
+  if (!entrada.contentRect.width) return;
+  medida.disconnect();
+  montarArte(entrada.target, entrada.contentRect.width);
+});
+medida.observe(document.querySelector(".arte"));
 
 function gravura(comHaste, petalas = 9) {
   const flor = Array.from(
@@ -29,20 +34,20 @@ function textura() {
   papel.width = Math.min(innerWidth, 1920);
   papel.height = Math.min(innerHeight, 1200);
   const c = papel.getContext("2d");
-  const grano = document.createElement("canvas");
-  grano.width = grano.height = 240;
-  const g = grano.getContext("2d");
+  const grao = document.createElement("canvas");
+  grao.width = grao.height = 240;
+  const g = grao.getContext("2d");
   const dados = g.createImageData(240, 240);
   for (let i = 0; i < dados.data.length; i += 4) {
-    const v = Math.random() * 255;
-    dados.data[i] = dados.data[i + 1] = dados.data[i + 2] = v;
-    dados.data[i + 3] = 255;
+    const v = Math.random() * 19;
+    dados.data[i + 3] = v;
   }
   g.putImageData(dados, 0, 0);
-  c.fillStyle = c.createPattern(grano, "repeat");
+  c.fillStyle = c.createPattern(grao, "repeat");
   c.fillRect(0, 0, papel.width, papel.height);
 }
-textura();
+if (window.requestIdleCallback) requestIdleCallback(textura, { timeout: 900 });
+else requestAnimationFrame(textura);
 let aguardar;
 window.addEventListener("resize", () => {
   clearTimeout(aguardar);

@@ -70,8 +70,11 @@ function montarPainel() {
   atualizar();
   function abrir(titulo, html) {
     conteudo.innerHTML =
-      `<h2 tabindex="-1" id="painel-titulo">${titulo}</h2>` + html;
-    if (!painel.open) painel.showModal();
+      `<h2 autofocus tabindex="-1" id="painel-titulo">${titulo}</h2>` + html;
+    if (!painel.open) {
+      painel.showModal();
+      return;
+    }
     conteudo.querySelector("h2").focus({ preventScroll: true });
     painel.scrollTop = 0;
   }

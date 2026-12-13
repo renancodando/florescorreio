@@ -1,7 +1,7 @@
-export function montarArte(arte) {
+export function montarArte(arte, largura) {
   const escala = Math.min(
     2.25,
-    Math.max(1, (arte.offsetWidth * devicePixelRatio) / 540),
+    Math.max(1, (largura * devicePixelRatio) / 540),
   );
   const telas = [0, 1, 2].map(() => document.createElement("canvas"));
   function exibir() {

@@ -190,8 +190,7 @@ dialog[open] {
   }
 }
 dialog::backdrop {
-  background: #1e110c60;
-  backdrop-filter: blur(5px);
+  background: #1e110c82;
 }
 .fechar {
   position: sticky;
