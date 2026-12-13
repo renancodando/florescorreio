@@ -216,6 +216,7 @@ dialog .foto {
   aspect-ratio: auto;
 }
 dialog .foto img {
+  filter: none;
   height: min(39svh, 380px);
   padding: 8px;
 }

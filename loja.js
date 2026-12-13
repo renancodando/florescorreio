@@ -36,7 +36,9 @@ export function iniciar() {
     botao.onclick = () => filtrar(nome);
     filtros.append(botao);
   }
-  filtrar("Todos");
+  requestAnimationFrame(() => {
+    if (!filtros.querySelector("[aria-pressed]")) filtrar("Todos");
+  });
   montarPainel();
 }
 

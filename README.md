@@ -16,3 +16,15 @@ A capa usa CSS para as dobras, barbante, lacre e papel perfurado. O grão e as f
 ## Testes
 
 Foram verificados a abertura pelo lacre, as sugestões, a edição de cartão, o fechamento pelo teclado, os filtros, a sacola após recarregar a página e o valor do pedido com entrega. Testes locais em Chromium, com interceptação do link do WhatsApp, sem envio de mensagens. Larguras avaliadas de 320 a 2560 px.
+
+### Medições de laboratório
+
+Lighthouse 12.8.2 com perfil mobile padrão em Chromium headless e servidor local. O INP foi registrado à parte com web-vitals em dez toques automatizados, com tela emulada de 390 × 844. Não há medições de campo.
+
+| Rodada | Desempenho | Acessibilidade | LCP | CLS | TBT | INP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Antes dos ajustes de carregamento | 91 | 100 | 2,01 s | 0 | 321 ms | 272 ms |
+| Com espaço reservado para a vitrine | 75 | 100 | 3,63 s | 0 | 567 ms | 224 ms |
+| Com prioridade para a fonte da capa | 92 | 100 | 3,32 s | 0,00018 | 0 ms | 104 ms |
+
+Os resultados variaram entre as execuções. O LCP final excedeu a referência de 2,5 s. Os testes não demonstram desempenho em celulares físicos ou na hospedagem definitiva.
