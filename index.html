@@ -1,44 +1,96 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flores pelo correio — RNCWEB</title>
-<meta name="author" content="RNCWEB">
-<meta name="description" content="Escolha seu buquê, escreva uma carta e prepare um presente com flores. Combine a entrega ou a retirada com a RNCWEB pelo WhatsApp.">
-<link rel="icon" href="data:,">
-<link rel="preload" href="fontes/eb-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fontes/alex-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="loja.css"><link rel="stylesheet" href="postal.css">
-<script type="module" src="postal.js"></script>
-</head>
-<body>
-<canvas id="papel" aria-hidden="true"></canvas>
-<header>
-<a href="./" class="marca">RNCWEB</a>
-<a href="#colecao">Buquês</a>
-<button data-cartao>Escrever cartão</button>
-<button class="sacola" aria-haspopup="dialog"><svg viewBox="0 0 36 32" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M2 13h32l-4 17H6ZM8 13 15 2M28 13 21 2M12 18l1 8m5-8v8m6-8-1 8"/></svg><span>Sacola (<b id="total">0</b>)</span></button>
-</header>
-<main>
-<section class="capa" aria-label="Flores pelo correio">
-<div class="palco">
-<h1>Flores pelo <i>correio.</i></h1>
-<a href="#colecao" class="chamada">Escolher presente <span aria-hidden="true">→</span></a>
-<div class="selos" aria-hidden="true"><div class="selo"></div><div class="selo"></div></div>
-<div class="carta">
-<div class="fundo"></div>
-<div class="arte" aria-hidden="true"></div>
-<div class="envelope"><div class="lateral"></div><div class="dobra"></div><div class="cordao"></div></div>
-<button data-cartao aria-label="Abrir o lacre e escrever cartão" class="lacre"></button>
-</div>
-<div class="relevo" aria-hidden="true"></div>
-</div>
-<aside aria-label="Destaques do catálogo"></aside>
-</section>
-<section id="colecao" aria-labelledby="titulo">
-<h2 id="titulo">Escolha seu <i>buquê</i></h2><div class="filtros" role="group" aria-label="Filtrar buquês"></div><div class="grade"></div>
-</section>
-</main>
-<footer><a href="#" class="marca">RNCWEB</a><button data-cartao>Escrever cartão</button><a href="#">Voltar ao topo ↑</a></footer>
-<dialog aria-labelledby="painel-titulo"><button class="fechar" aria-label="Fechar">×</button><div class="conteudo"></div></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flores pelo correio — RNCWEB</title>
+    <meta name="author" content="RNCWEB" />
+    <meta
+      name="description"
+      content="Escolha seu buquê, escreva uma carta e prepare um presente com flores. Combine a entrega ou a retirada com a RNCWEB pelo WhatsApp."
+    />
+    <link rel="icon" href="data:," />
+    <link
+      rel="preload"
+      href="fontes/eb-garamond-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fontes/alex-brush-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="loja.css" />
+    <link rel="stylesheet" href="postal.css" />
+    <script type="module" src="postal.js"></script>
+  </head>
+  <body>
+    <canvas id="papel" aria-hidden="true"></canvas>
+    <header>
+      <a href="./" class="marca">RNCWEB</a>
+      <a href="#colecao">Buquês</a>
+      <button data-cartao>Escrever cartão</button>
+      <button class="sacola" aria-haspopup="dialog">
+        <svg
+          viewBox="0 0 36 32"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 13h32l-4 17H6ZM8 13 15 2M28 13 21 2M12 18l1 8m5-8v8m6-8-1 8"
+          /></svg
+        ><span>Sacola (<b id="total">0</b>)</span>
+      </button>
+    </header>
+    <main>
+      <section class="capa" aria-label="Flores pelo correio">
+        <div class="palco">
+          <h1>Flores pelo <i>correio.</i></h1>
+          <a href="#colecao" class="chamada"
+            >Escolher presente <span aria-hidden="true">→</span></a
+          >
+          <div class="selos" aria-hidden="true">
+            <div class="selo"></div>
+            <div class="selo"></div>
+          </div>
+          <div class="carta">
+            <div class="fundo"></div>
+            <div class="arte" aria-hidden="true"></div>
+            <div class="envelope">
+              <div class="lateral"></div>
+              <div class="dobra"></div>
+              <div class="cordao"></div>
+            </div>
+            <button
+              data-cartao
+              aria-label="Abrir o lacre e escrever cartão"
+              class="lacre"
+            ></button>
+          </div>
+          <div class="relevo" aria-hidden="true"></div>
+        </div>
+        <aside aria-label="Destaques do catálogo"></aside>
+      </section>
+      <section id="colecao" aria-labelledby="titulo">
+        <h2 id="titulo">Escolha seu <i>buquê</i></h2>
+        <div class="filtros" role="group" aria-label="Filtrar buquês"></div>
+        <div class="grade"></div>
+      </section>
+    </main>
+    <footer>
+      <a href="#" class="marca">RNCWEB</a
+      ><button data-cartao>Escrever cartão</button
+      ><a href="#">Voltar ao topo ↑</a>
+    </footer>
+    <dialog aria-labelledby="painel-titulo">
+      <button class="fechar" aria-label="Fechar">×</button>
+      <div class="conteudo"></div>
+    </dialog>
+  </body>
+</html>

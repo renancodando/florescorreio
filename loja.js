@@ -1,3 +1,4 @@
+import { prepararCartao } from "./cartao.js";
 import { loja, produtos } from "./catalogo.js";
 const dinheiro = (n) => "R$ " + n.toLocaleString("pt-BR");
 export function vitrine(p, destaque = false) {
@@ -112,27 +113,26 @@ function montarPainel() {
     abrir(
       "Seu cartão",
       `
- <p>O que você diria se entregasse estas flores em mãos?</p>
- <form><label for="mensagem">Mensagem e assinatura</label><textarea rows="6" id="mensagem" maxlength="280" placeholder="Para você, que…"></textarea><output></output>
+ <div class="previa" tabindex="0" aria-label="Prévia do cartão"></div>
+ <div class="sugestoes" role="group" aria-label="Começar com uma sugestão"></div>
+ <form><label for="mensagem">Mensagem e assinatura</label><textarea rows="4" id="mensagem" maxlength="280" placeholder="Escreva aqui ou escolha uma sugestão"></textarea><output></output>
  <button class="acao">Guardar cartão <span>→</span></button></form>`,
     );
-    const mensagem = painel.querySelector("textarea");
-    mensagem.value = cartao;
-    mensagem.oninput = () =>
-      (painel.querySelector("output").textContent =
-        mensagem.value.length + " / 280");
-    mensagem.oninput();
-    painel.querySelector("form").onsubmit = (e) => {
-      e.preventDefault();
-      cartao = mensagem.value.trim();
+    prepararCartao(painel, cartao, (texto) => {
+      cartao = texto;
       if (volta && ultimo) detalhe(ultimo);
       else if (quantidades.size) sacola();
-      else
+      else {
         abrir(
           cartao ? "Cartão pronto" : "Sem cartão",
-          "<p>Agora escolha as flores para o seu presente.</p>" + explorar,
+          '<div class="previa"></div><p>Agora escolha as flores para o seu presente.</p>' +
+            explorar,
         );
-    };
+        const previa = painel.querySelector(".previa");
+        previa.textContent = cartao;
+        previa.hidden = !cartao;
+      }
+    });
   }
   function sacola() {
     if (!quantidades.size) {
