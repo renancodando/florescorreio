@@ -1,8 +1,8 @@
 import { prepararCartao } from "./cartao.js";
 import { loja, produtos } from "./catalogo.js";
-const dinheiro = (n) => "R$ " + n.toLocaleString("pt-BR");
+const dinheiro = (n) => n===null?'a confirmar':"R$ " + n.toLocaleString("pt-BR");
 export function vitrine(p, destaque = false) {
-  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="produtos/${p.id}.webp" alt="${p.flores}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span></button>`;
+  return `<button class="item" data-id="${p.id}" aria-haspopup="dialog"><span class="foto" style="--fundo:${p.fundo}"><img width="418" height="418" ${destaque ? "src" : "data-src"}="${p.foto||"produtos/"+(p.imagem||p.id)+".webp"}" alt="${p.flores}" loading="${destaque ? "eager" : "lazy"}"></span><span class="legenda"><strong>${p.nome}</strong><span>${dinheiro(p.preco)}</span><span class="mais" aria-hidden="true">+</span></span></button>`;
 }
 export function iniciar() {
   const filtros = document.querySelector(".filtros");
@@ -101,7 +101,7 @@ function montarPainel() {
     abrir(
       p.nome,
       `
- <div class="foto" style="--fundo:${p.fundo}"><img alt="${p.flores}" src="produtos/${p.id}.webp"></div>
+ <div class="foto" style="--fundo:${p.fundo}"><img alt="${p.flores}" src="${p.foto||"produtos/"+(p.imagem||p.id)+".webp"}"></div>
  <p>${p.flores}.</p>
  <div class="linha"><b>${dinheiro(p.preco)}</b><span>Cartão incluso</span></div>
  <button class="acao" id="incluir">Adicionar à sacola <span>+</span></button>
@@ -158,7 +158,7 @@ function montarPainel() {
         .map((p) => {
           const n = quantidades.get(p.id);
           return `<div class="linha produto">
- <img src="produtos/${p.id}.webp" alt=""><div><strong>${p.nome}</strong>
+ <img src="${p.foto||"produtos/"+(p.imagem||p.id)+".webp"}" alt=""><div><strong>${p.nome}</strong>
  <div class="ajuste"><button aria-label="${n === 1 ? "Remover" : "Diminuir"} ${p.nome}" data-menos="${p.id}">−</button>${n}<button aria-label="Aumentar ${p.nome}" data-mais="${p.id}" ${n === 99 ? "disabled" : ""}>+</button></div>
  </div><b>${dinheiro(n * p.preco)}</b></div>`;
         })
@@ -193,7 +193,7 @@ function montarPainel() {
       painel.querySelector("#destino").hidden = !entregar;
       campos.bairro.disabled = !entregar;
       campos.bairro.required = entregar;
-      valor = subtotal + (entregar ? loja.entrega : 0);
+      valor = entregar&&loja.entrega===null?null:subtotal+(entregar?loja.entrega:0);
       painel.querySelector("#valor").textContent = dinheiro(valor);
     }
     form.oninput = recalcular;
@@ -220,7 +220,7 @@ function montarPainel() {
       ]
         .filter(Boolean)
         .join("\n");
-      import('./rnc-checkout.js').then(({abrirCheckout})=>abrirCheckout({texto,telefone:loja.telefone,centavos:Math.round(valor*100),entrega:envio==='entrega',dados:{bairro:bairro.trim(),data,cartao}})).catch(()=>alert('Não foi possível abrir o checkout. Tente novamente.'));
+      import('./rnc-checkout.js').then(({abrirCheckout})=>abrirCheckout({texto,telefone:loja.telefone,centavos:valor===null?null:Math.round(valor*100),entrega:envio==='entrega',dados:{bairro:bairro.trim(),data,cartao}})).catch(()=>alert('Não foi possível abrir o checkout. Tente novamente.'));
     };
     painel.querySelectorAll("[data-menos],[data-mais]").forEach(
       (b) =>
